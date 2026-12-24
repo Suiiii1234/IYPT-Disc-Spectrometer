@@ -1,1 +1,0 @@
-# IYPT-Disc-Spectrometer
