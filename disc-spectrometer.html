@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disc Spectrometer — IYPT 2027 ข้อ 2</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#172033;--mu:#5d6880;--ac:#4f46e5;--ac2:#0e9f8e;--bd:#dde2ee;--warn:#b45309}
+body.dark{--bg:#0e1220;--card:#181e30;--tx:#e8ecf7;--mu:#9aa6c2;--ac:#8b85ff;--ac2:#2dd4bf;--bd:#2c3450;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,"Noto Sans Thai",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px;display:flex;gap:6px;overflow-x:auto}
+button,select,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:5px 11px}
+input{max-width:100%;min-width:0}button{cursor:pointer;white-space:nowrap}button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:980px;margin:auto;padding:14px}
+.hero{border-radius:18px;padding:22px;color:#fff;background:linear-gradient(120deg,#312e81,#4f46e5 55%,#0e9f8e)}
+.hero h1{margin:0;font-size:1.7rem;line-height:1.35}.rainbow{height:6px;border-radius:4px;background:linear-gradient(90deg,#7c00ff,#0050ff,#00d0ff,#00d040,#ffe000,#ff7a00,#e00000);margin:12px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}h2{font-size:1.3rem}h3{font-size:1.08rem;margin:.5em 0}
+.eq{font-family:Cambria,Georgia,serif;font-size:1.12rem;background:var(--bg);border-left:4px solid var(--ac);border-radius:6px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+label{display:block;font-size:.9rem;color:var(--mu)}label b{color:var(--tx)}input[type=range]{width:100%;padding:0;border:0}
+.stat{border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.stat b{display:block;font-size:1.25rem;color:var(--ac2)}
+canvas{width:100%;height:auto;border-radius:10px;background:#0b0f1c;display:block;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:4px 7px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}.warn{border:2px solid var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px;font-weight:600}
+.mu{color:var(--mu);font-size:.9rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.page{display:none}.page.on{display:block}
+#slide{min-height:420px;display:flex;flex-direction:column}#slide h2{color:var(--ac);margin-top:0}
+#slideBox:fullscreen{background:var(--bg);padding:4vh 6vw;font-size:1.35rem;overflow:auto}
+#dict{position:fixed;inset:5% 4%;z-index:20;overflow:auto;display:none;box-shadow:0 20px 70px #0008;margin:auto;max-width:700px}
+a{color:var(--ac)}
+@media print{header,.noprint,#dict{display:none!important}body{background:#fff}.page{display:none!important}.page.on{display:block!important}#printDeck .card{break-after:page}}
+#printDeck{display:none}@media print{body.pd #printDeck{display:block}body.pd #slideBox{display:none}}
+</style>
+</head>
+<body>
+<header>
+<button data-p="learn" class="on">🎓 บทเรียน</button><button data-p="lab">🔬 แล็บจำลอง</button><button data-p="build">🛠 ประกอบ & บันทึก</button><button data-p="talk">📽 นำเสนอ</button><button id="dictBtn">📖 ศัพท์</button><button id="dark">🌙</button>
+</header>
+<main>
+<div class="hero"><h1>Disc Spectrometer<br>สเปกโทรมิเตอร์จากแผ่นดิสก์</h1><div class="rainbow"></div>
+<div>IYPT 2027 ข้อ 2 · บทเรียน 12 บท · แล็บจำลอง · วิเคราะห์รูปสเปกตรัมจริง · สไลด์ 12 นาที</div></div>
+<div class="card"><h3>โจทย์ (ต้นฉบับ)</h3>
+<p><i>“Data tracks on optical media (e.g. CDs / Blu-ray discs) behave as high-quality reflection-diffraction gratings. When illuminated, these discs can disperse light into its spectral components. Construct a spectrometer using a digital optical disc. Optimise the design to maximise the resolving power and minimise optical aberrations.”</i></p>
+<p>สรุป: ใช้แผ่นดิสก์เป็นเกรตติงแบบสะท้อน สร้างสเปกโทรมิเตอร์ แล้วปรับแบบให้ <b>แยกความยาวคลื่นได้ละเอียดที่สุด</b> และ <b>ภาพคลาดน้อยที่สุด</b></p>
+<p class="mu">เส้นทาง: อ่านบทเรียน → ลองแล็บจำลอง → สร้างเครื่องและเก็บข้อมูลจริง → ฝึกนำเสนอและตอบฝ่ายค้าน</p></div>
+
+<section id="learn" class="page on">
+<div class="card"><b id="prog"></b><progress id="bar" max="12" value="0" style="width:100%"></progress></div>
+<div id="chapters"></div>
+</section>
+
+<section id="lab" class="page">
+<div class="card"><h2>ภารกิจ</h2><div class="row" id="missions"></div><p id="mtext" class="mu">เลือกภารกิจ หรือปรับค่าเองด้านล่าง</p></div>
+<div class="card"><h2>พารามิเตอร์</h2><div class="grid" id="ctrl"></div></div>
+<div class="card"><h2>ผลคำนวณ</h2><div class="grid" id="stats"></div><p id="note" class="warn"></p></div>
+<div class="card"><h3>ทางเดินแสง (มองจากด้านบน ไม่ตามสเกล)</h3><canvas id="cRay" width="900" height="420"></canvas>
+<h3>ภาพสเปกตรัมจำลองและกราฟความเข้ม</h3><canvas id="cSpec" width="900" height="360"></canvas>
+<div class="row"><label>ซูมรอบ λ เป้าหมาย <input type="checkbox" id="zoom"></label><button onclick="png('cSpec')">ดาวน์โหลด PNG</button></div>
+<h3>ความละเอียด Δλ เทียบความกว้างช่องรับแสง</h3><canvas id="cRes" width="900" height="340"></canvas>
+<p class="mu">แบบจำลองรวมผลแบบรากผลบวกกำลังสอง ซึ่งเป็นค่าประมาณ ยังไม่รวมความคลาดของเลนส์ แผ่นบิด แสงรบกวน และประสิทธิภาพของแต่ละอันดับ</p></div>
+<div class="card"><h2>ข้อมูลจำลองเทียบทฤษฎี</h2><p class="warn">ข้อมูลชุดนี้สร้างจากทฤษฎีบวกสัญญาณรบกวนแบบสุ่ม ใช้ฝึกวิเคราะห์เท่านั้น ห้ามนำเสนอเป็นผลการทดลองจริง</p>
+<div class="row"><button id="resample">สุ่มใหม่</button><button id="mockCsv">ส่งออก CSV</button></div><canvas id="cMock" width="900" height="340"></canvas><div class="scroll" id="mockTab"></div></div>
+</section>
+
+<section id="build" class="page">
+<div class="card"><h2>ประกอบเครื่อง</h2><div class="scroll"><table id="bom"></table></div><div id="steps"></div>
+<p class="warn">ความปลอดภัย: ห้ามมองเลเซอร์ตรง ๆ หรือแสงสะท้อนจากแผ่น (ใช้เลเซอร์คลาส 2 เท่านั้น) · หลอดปรอทเปลือยมีรังสี UV · ใบมีดและแผ่นที่ตัดมีคม ให้พันเทปและมีครูดูแล · หลอดโซเดียมและปรอทใช้ไฟแรงสูง ใช้ชุดจ่ายไฟของห้องแล็บ</p></div>
+<div class="card"><h2>📷 วิเคราะห์รูปสเปกตรัมจริง</h2>
+<p class="mu">1) เลือกรูปที่เส้นสเปกตรัมตั้งตรง 2) แตะบนรูปเพื่อเลือกแถวที่จะอ่าน 3) อ่านตำแหน่งพิกเซลของยอดจากกราฟ (แตะบนกราฟ) 4) ใส่คู่ พิกเซล–λ ในตารางสอบเทียบ รูปอยู่ในเครื่องของคุณ ไม่ถูกอัปโหลด</p>
+<input type="file" id="img" accept="image/*"><canvas id="cImg" width="900" height="200"></canvas><canvas id="cProf" width="900" height="300"></canvas><p id="peak">ยังไม่มีรูป</p></div>
+<div class="card"><h2>สอบเทียบ พิกเซล → ความยาวคลื่น</h2>
+<p class="mu">หนึ่งคู่ต่อบรรทัด: พิกเซล, λ(nm) — ค่าตัวอย่างเป็นเส้นปรอท ให้แทนพิกเซลด้วยค่าที่คุณวัด</p>
+<textarea id="cal" rows="5" style="width:100%;font:inherit;background:var(--bg);color:var(--tx)">212, 404.66
+398, 435.83
+1056, 546.07
+1241, 576.96</textarea>
+<div class="row"><label>แบบฟิต <select id="deg"><option value="1">เส้นตรง</option><option value="2" selected>กำลังสอง</option></select></label><label>พิกเซลที่ต้องการทราบ <input id="px" type="number" value="1254"></label></div>
+<div id="calOut"></div></div>
+<div class="card"><h2>สมุดบันทึกผล</h2><p class="mu">จดค่าที่วัดได้ ระบบคำนวณ R = λ/Δλ และเทียบกับค่าทฤษฎีจากแล็บจำลอง ณ การตั้งค่าปัจจุบัน</p>
+<div class="row"><input id="nb_l" type="number" placeholder="λ (nm)" style="width:110px"><input id="nb_f" type="number" step="0.01" placeholder="FWHM Δλ (nm)" style="width:150px"><input id="nb_n" placeholder="หมายเหตุ เช่น w=0.1 mm"><button id="nbAdd">เพิ่ม</button><button id="nbCsv">CSV</button><button id="nbClr">ล้าง</button></div><div class="scroll" id="nbTab"></div></div>
+<div class="card"><h2>แผนการทดลอง 6 ชุด</h2><div class="scroll"><table id="plans"></table></div></div>
+</section>
+
+<section id="talk" class="page">
+<div class="card noprint"><div class="row"><button id="prev">◀</button><b id="sn"></b><button id="next">▶</button><button id="timer">⏱ เริ่ม 12:00</button><button id="full">เต็มจอ</button><button id="print">พิมพ์ / PDF</button></div></div>
+<div id="slideBox"><div class="card" id="slide"></div><details class="card noprint"><summary>บทพูด</summary><p id="script"></p></details></div>
+<div id="printDeck"></div>
+<div class="card noprint"><h2>คำถามฝ่ายค้าน 12 ข้อ</h2><div id="qa"></div></div>
+<div class="card noprint"><h2>แบบทดสอบ 15 ข้อ</h2><div id="quiz"></div><p id="score"></p></div>
+</section>
+
+<div class="card noprint"><h3>แหล่งอ้างอิง</h3><ul class="mu">
+<li><a href="https://iypt.org/iypt-2027-problems/" target="_blank" rel="noopener">IYPT 2027 Problems (ทางการ)</a></li>
+<li>M. Di Mauro et al., Eur. J. Phys. 45, 015301 (2024): <a href="https://doi.org/10.1088/1361-6404/ad0aa0" target="_blank" rel="noopener">doi:10.1088/1361-6404/ad0aa0</a></li>
+<li>J. E. Kettler, “The compact disk as a diffraction grating”, Am. J. Phys. 59, 367 (1991)</li>
+<li>P. Gluck, “Compact disk optics”, Phys. Teach. 40, 468 (2002)</li>
+<li><a href="https://sage.larc.nasa.gov/wp/wp-content/uploads/2015/05/Instructions_build_a_spectroscope.pdf" target="_blank" rel="noopener">แบบสเปกโทรสโกปจาก DVD (PDF)</a></li>
+<li><a href="https://kit.ilyam.org/FDD_2027_IYPT_Reference_kit.pdf" target="_blank" rel="noopener">IYPT 2027 Reference kit (I. Martchenko)</a></li></ul>
+<p class="mu">สื่อฝึกเรียนรู้ ไม่ใช่เว็บทางการของ IYPT สูตรเป็นแบบจำลองอย่างง่าย ควรตรวจกับการวัดจริง</p></div>
+</main>
+<div id="dict" class="card"><div class="row"><h2 style="flex:1">ศัพท์และสัญลักษณ์</h2><button id="dictX">ปิด</button></div><input id="dq" placeholder="ค้นหา" style="width:100%"><div id="dl"></div></div>
+<script>
+const $=id=>document.getElementById(id), rad=Math.PI/180;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ds_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ds_'+k,JSON.stringify(v))}catch(e){}}};
+const eq=s=>`<div class="eq">${s}</div>`;
+
+/* ---------- บทเรียน ---------- */
+const CH=[
+['โจทย์และคำสำคัญ',`<p>ต้องส่งมอบ 3 อย่าง: (1) เครื่องที่ใช้งานได้ (2) ตัวเลขความสามารถแยก (resolving power) ที่วัดจริง (3) การปรับแบบเพื่อลดความคลาด พร้อมเหตุผลทางฟิสิกส์</p><p>ตัวแปรอิสระที่น่าสนใจ: ชนิดแผ่น, มุมตกกระทบ α, ความกว้างช่อง w, ระยะ/เลนส์ collimator, รัศมีบนแผ่น r, ขนาดพื้นที่รับแสง</p>`],
+['แสง คลื่น และสเปกตรัม',`<p>แสงที่ตาเห็นอยู่ราว 380–750 nm</p>${eq('c = fλ')}<p><b>สเปกตรัมต่อเนื่อง</b> (หลอดไส้) ต่างจาก <b>สเปกตรัมเส้น</b> (หลอดปรอท โซเดียม) เส้นคมใช้สอบเทียบและวัดความละเอียด</p>`],
+['สมการเกรตติงแบบสะท้อน',`<p>คลื่นจากร่องข้างกันเสริมกันเมื่อผลต่างทางเดินเป็นจำนวนเต็มเท่าของ λ</p>${eq('d (sin α + sin β) = mλ')}<p>α = มุมตกกระทบ, β = มุมเลี้ยวเบน วัดจากเส้นแนวฉาก (ด้านเดียวกับแสงเข้าเป็นบวก), d = ระยะร่อง, m = อันดับ เมื่อ m = 0 ได้ β = −α คือการสะท้อนแบบกระจกเงา</p><p><b>ตัวอย่าง:</b> DVD, α = 45°, λ = 550 nm, m = 1 → sin β = 550/740 − 0.707 = 0.036 → β ≈ 2.1°</p>`],
+['CD, DVD, Blu-ray',`<div class="scroll"><table><tr><th>แผ่น</th><th>d (nm)</th><th>เส้น/mm</th><th>ข้อสังเกต</th></tr><tr><td>CD</td><td>1600</td><td>625</td><td>หลายอันดับ อันดับซ้อนกันง่าย</td></tr><tr><td>DVD</td><td>740</td><td>1351</td><td>สมดุลดี ครอบคลุมช่วงตาเห็น</td></tr><tr><td>Blu-ray</td><td>320</td><td>3125</td><td>กระจายมาก แต่อันดับ 1 ไปไม่ถึงแสงแดง ถ้า α ไม่สูง (สูงสุดตามทฤษฎี 2d = 640 nm)</td></tr></table></div><p>ค่า d เป็นค่าตามมาตรฐาน ควรวัดเองด้วยเลเซอร์ที่รู้ λ: ${'<i>d = mλ/(sin α + sin β)</i>'}</p>`],
+['อันดับและการซ้อนทับ',`<p>อันดับ m มีอยู่เมื่อ |mλ/d − sin α| ≤ 1</p>${eq('m λ₁ = (m+1) λ₂ → ทับกันที่มุมเดียว')}<p>เช่น 700 nm อันดับ 1 ทับ 350 nm อันดับ 2 ช่วงสเปกตรัมอิสระ = λ/m แก้ได้ด้วยฟิลเตอร์ตัดช่วงคลื่นสั้น หรือใช้อันดับ 1</p>`],
+['การกระจายเชิงมุม',`<p>อนุพันธ์ของสมการเกรตติง (α คงที่)</p>${eq('dβ/dλ = m / (d cos β)')}<p>d เล็กหรือ β ใหญ่ → สีแยกกว้างขึ้น ระยะบนเซนเซอร์ ≈ f₂ · Δβ เมื่อ f₂ คือความยาวโฟกัสกล้อง</p>`],
+['กำลังแยก (resolving power)',`${eq('R = λ / Δλ')}<p>ขีดจำกัดของเกรตติง: ${'<i>R = mN</i>'} เมื่อ N คือจำนวนร่องที่ <b>แสงผ่านเข้ารูรับของกล้องจริง</b></p><p>แยกเส้นคู่โซเดียม 589.0/589.6 nm ต้องการ R ≈ 1000 เครื่องทำเองมักถูกจำกัดด้วยช่องรับแสง กล้อง และความคลาด มากกว่า mN จึงต้องวัด FWHM จริง</p>`],
+['ออปติกของเครื่อง',`<p>เส้นทาง: แหล่งแสง → ช่อง (slit) → เลนส์ collimator → แผ่น → กล้อง</p>${eq('Δλ<sub>slit</sub> = d cos α · w / (m f₁)')}${eq('Δλ<sub>diff</sub> = λ / (mN)')}${eq('Δλ<sub>pixel</sub> = d cos β · 2p / (m f₂)')}${eq('Δλ ≈ √(Δλ²<sub>slit</sub> + Δλ²<sub>diff</sub> + Δλ²<sub>pixel</sub> + Δλ²<sub>curve</sub>)')}<p>ช่องแคบ = คมแต่มืด ต้องหาจุดพอดี ซึ่งคือหัวใจของการ optimise</p>`],
+['ความคลาดและวิธีลด',`<p><b>ร่องโค้ง:</b> ร่องเป็นวงกลมรัศมี r ที่ความสูง y จากแนวกลาง ร่องเอียง ≈ y/r ทำให้เส้นโค้งและเลอะ ถ้าใช้ความสูงรับแสง h</p>${eq('Δλ<sub>curve</sub> ≈ λ h² / (8r²)')}<p>ลดได้โดยใช้ขอบนอกของแผ่น (r ใหญ่) จำกัด h และวางรัศมีของแผ่นในแนวกระจายสี</p><p><b>แสงบานออกตกบนแผ่น (ไม่มี collimator):</b> เกิด astigmatism ระยะโฟกัสสองแนวต่างกัน</p>${eq("r′<sub>t</sub> = D cos²β / cos²α ,  r′<sub>s</sub> = D")}<p>และมีความคลาดแบบ coma เมื่อพื้นที่รับแสงกว้าง ใช้ collimator แก้ได้</p><p><b>อื่น ๆ:</b> แผ่นบิดงอตอนตัด (ติดบนฐานเรียบ), ชั้นพลาสติกหักเหแสง, แสงรบกวน (ทาดำในกล่อง), ความคลาดของเลนส์</p>`],
+['การสอบเทียบ',`<p>ถ่ายเส้นที่รู้ค่า เช่น ปรอท 404.66, 435.83, 546.07, 576.96, 579.07 nm แล้วฟิตพิกเซลเป็น λ ด้วยพหุนามกำลังสอง</p><p>ใช้เส้นสอบเทียบอย่างน้อย 4 เส้น และเก็บบางเส้นไว้ <b>ตรวจสอบ</b> โดยไม่ใช้ฟิต อย่าเปลี่ยนโฟกัส ซูม หรือตำแหน่งกล้องหลังสอบเทียบ</p>`],
+['ออกแบบการทดลองและความไม่แน่นอน',`<p>เปลี่ยนทีละตัวแปร ถ่ายซ้ำ ≥ 5 ครั้ง ล็อก exposure, ISO, โฟกัส และหลีกเลี่ยงภาพอิ่มตัว (ยอดแบน ทำให้ FWHM กว้างเกินจริง)</p>${eq('σ<sub>mean</sub> = s / √n')}<p>รายงาน Δλ จาก FWHM โดยระบุว่าเส้นของแหล่งแสงเองแคบกว่าเครื่องมาก (เลเซอร์พอยน์เตอร์บางรุ่นไม่แคบจริง)</p>`],
+['นำเสนอและรับมือฝ่ายค้าน',`<p>เล่าเป็นวงจร: ทฤษฎีทำนาย → สร้าง → วัด → พบสิ่งที่จำกัด → ปรับ → วัดซ้ำ กราฟ “ก่อนปรับ/หลังปรับ” คือหลักฐานของคำว่า optimise</p>`]
+];
+let done=store.get('done',[]);
+function renderCh(){$('chapters').innerHTML=CH.map((c,i)=>`<details class="card"><summary>${done.includes(i)?'✅':'○'} บท ${i+1}: ${c[0]}</summary>${c[1]}<button onclick="mark(${i})">${done.includes(i)?'ยกเลิก':'เรียนจบบทนี้'}</button></details>`).join('');$('prog').textContent=`ความคืบหน้า ${done.length}/12 บท`;$('bar').value=done.length}
+function mark(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set('done',done);renderCh()}
+renderCh();
+
+/* ---------- ฟิสิกส์ ---------- */
+const P={d:740,a:45,m:1,lam:550,w:0.10,f1:100,W:5,h:5,r:45,Da:2,f2:4.5,p:1.4,col:1,src:'hg'};
+const C=[['d','ชนิดแผ่น',[[1600,'CD'],[740,'DVD'],[320,'Blu-ray']]],['src','แหล่งแสง',[['hg','ปรอท'],['na','โซเดียม'],['cfl','CFL (เส้นหลัก)'],['white','แสงขาว'],['laser','เลเซอร์ 532 + 650']]],['col','Collimator',[[1,'มี (f₁)'],[0,'ไม่มี (ระยะ D)']]],['m','อันดับ m',[[1,'1'],[2,'2'],[-1,'−1']]],
+['a','มุมตกกระทบ α (°)',0,80,1],['lam','λ เป้าหมาย (nm)',400,700,1],['w','ความกว้างช่อง w (mm)',0.02,1,0.01],['f1','f₁ หรือระยะ D (mm)',30,300,5],['W','ความกว้างแสงบนแผ่น (mm)',1,20,0.5],['h','ความสูงแสงบนแผ่น (mm)',1,20,0.5],['r','รัศมีตำแหน่งบนแผ่น r (mm)',22,58,1],['Da','รูรับแสงกล้อง (mm)',0.5,20,0.5],['f2','โฟกัสกล้อง f₂ (mm)',3,100,0.5],['p','ขนาดพิกเซล (µm)',0.8,6,0.1]];
+const beta=(l,q=P)=>{const s=q.m*l/q.d-Math.sin(q.a*rad);return Math.abs(s)<=1?Math.asin(s):null};
+function res(l=P.lam,q=P){const b=beta(l,q);if(b===null)return null;const m=Math.abs(q.m),ca=Math.cos(q.a*rad),cb=Math.cos(b);
+ const We=Math.min(q.W,q.Da/Math.max(cb,.05)),he=Math.min(q.h,q.Da),N=We*1e6/q.d;
+ const slit=q.d*ca*q.w/(m*q.f1),diff=l/(m*N),pix=q.d*cb*2*q.p*1e-3/(m*q.f2),curve=l*he*he/(8*q.r*q.r);
+ return{b,N,slit,diff,pix,curve,tot:Math.hypot(slit,diff,pix,curve)}}
+const LINES={hg:[[404.66,.6],[435.83,.85],[546.07,1],[576.96,.7],[579.07,.7]],na:[[589.0,1],[589.59,.9]],cfl:[[435.8,.7],[546.1,1],[611,.9]],laser:[[532,1],[650,.8]]};
+function rgb(l,a=1){let r=0,g=0,b=0;if(l<440){r=(440-l)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=(510-l)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=(645-l)/65}else r=1;return`rgba(${r*255|0},${g*255|0},${b*255|0},${a})`}
+
+function axes(c,x0,x1,y0,y1,xl,yl){const g=c.getContext('2d'),W=c.width,H=c.height,L=84,T=16,pw=W-L-28,ph=H-T-62;g.clearRect(0,0,W,H);g.font='21px system-ui';g.strokeStyle='#2c3655';g.fillStyle='#aab4d0';
+ const X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>T+ph-(v-y0)/(y1-y0)*ph;
+ for(let i=0;i<=5;i++){const x=x0+(x1-x0)*i/5,y=y0+(y1-y0)*i/5;g.beginPath();g.moveTo(X(x),T);g.lineTo(X(x),T+ph);g.moveTo(L,Y(y));g.lineTo(L+pw,Y(y));g.stroke();g.textAlign='center';g.fillText(+x.toFixed(2),X(x),T+ph+24);g.textAlign='right';g.fillText(+y.toFixed(2),L-6,Y(y)+5)}
+ g.textAlign='center';g.fillText(xl,L+pw/2,H-8);g.save();g.translate(20,T+ph/2);g.rotate(-Math.PI/2);g.fillText(yl,0,0);g.restore();return{g,X,Y,T,ph}}
+function line(g,pts,col,dash=[]){g.strokeStyle=col;g.lineWidth=2.5;g.setLineDash(dash);g.beginPath();let on=0;pts.forEach(p=>{if(!p){on=0;return}on?g.lineTo(...p):g.moveTo(...p);on=1});g.stroke();g.setLineDash([]);g.lineWidth=1}
+
+function drawRay(){const c=$('cRay'),g=c.getContext('2d');g.clearRect(0,0,900,420);const O=[450,340],R=270,pt=(t,r)=>[O[0]+r*Math.sin(t),O[1]-r*Math.cos(t)];
+ g.fillStyle='#8892ad';g.fillRect(350,340,200,10);g.font='24px system-ui';g.textAlign='center';g.fillText('แผ่นดิสก์',450,380);
+ line(g,[O,pt(0,310)],'#667',[6,6]);const a=-P.a*rad;/* แสงเข้าจากซ้าย */
+ line(g,[pt(a,R),O],'#fff');g.fillStyle='#fff';const s=pt(a,R+22);g.fillText('slit',...s);
+ if(P.col){const q=pt(a,R*.6),n=[Math.cos(a)*30,Math.sin(a)*30];line(g,[[q[0]-n[0],q[1]-n[1]],[q[0]+n[0],q[1]+n[1]]],'#7dd3fc');g.fillText('collimator',q[0]-75,q[1])}
+ line(g,[O,pt(-a,R)],'#667');g.fillStyle='#8892ad';g.fillText('m=0',...pt(-a,R+18));
+ /* β บวก = ด้านเดียวกับแสงเข้า (ซ้าย) */
+ [420,480,546,600,660].forEach(l=>{const b=beta(l);if(b!==null)line(g,[O,pt(-b,R)],rgb(l))});
+ const b=beta(P.lam);if(b!==null){const q=pt(-b,R+28);g.fillStyle='#fff';g.fillText('📷 กล้อง',...q)}
+ g.textAlign='left';g.fillStyle='#aab4d0';g.fillText(`α = ${P.a}°   β(λ เป้าหมาย) = ${b===null?'ไม่มี':(b/rad).toFixed(1)+'°'}`,16,28)}
+function drawSpec(){const c=$('cSpec'),z=$('zoom').checked,x0=z?P.lam-6:380,x1=z?P.lam+6:720;
+ const I=l=>{const r=res(l);if(!r)return 0;if(P.src==='white')return .8;return LINES[P.src].reduce((s,[L,A])=>{const q=res(L);if(!q)return s;const sg=q.tot/2.355;return s+A*Math.exp(-((l-L)**2)/(2*sg*sg))},0)};
+ const n=1600,v=[...Array(n)].map((_,i)=>I(x0+(x1-x0)*i/(n-1))),mx=Math.max(1,...v);
+ const{g,X,Y}=axes(c,x0,x1,0,1.8,'ความยาวคลื่น λ (nm)','ความเข้มสัมพัทธ์');
+ v.forEach((y,i)=>{const l=x0+(x1-x0)*i/(n-1);g.fillStyle=rgb(l,Math.min(1,y/mx));g.fillRect(X(l),Y(1.75),1.5,Y(1.15)-Y(1.75))});
+ line(g,v.map((y,i)=>[X(x0+(x1-x0)*i/(n-1)),Y(y/mx)]),'#e8ecf7')}
+function drawRes(){const r=res();const c=$('cRes');if(!r){c.getContext('2d').clearRect(0,0,900,340);return}
+ const at=w=>res(P.lam,{...P,w}),ws=[...Array(100)].map((_,i)=>.02+i*.0099),mx=at(1).tot*1.05;
+ const{g,X,Y}=axes(c,0,1,0,mx,'ความกว้างช่อง w (mm)','Δλ (nm)');
+ const S=[['tot','#fff','รวม'],['slit','#f472b6','slit'],['diff','#38bdf8','เลี้ยวเบน'],['pix','#facc15','พิกเซล'],['curve','#34d399','ร่องโค้ง']];
+ S.forEach(([k,col,nm],i)=>{line(g,ws.map(w=>[X(w),Y(at(w)[k])]),col);g.fillStyle=col;g.textAlign='left';g.fillText(nm,100+i*150,38)});
+ g.fillStyle='#fff';g.beginPath();g.arc(X(P.w),Y(r.tot),6,0,7);g.fill()}
+
+function update(){const r=res();$('note').style.display='none';
+ if(!r){$('stats').innerHTML='';$('note').textContent='ไม่มีอันดับนี้ที่ λ และ α ที่เลือก (|sin β| > 1) ลองเปลี่ยน α, m หรือชนิดแผ่น';$('note').style.display='block'}
+ else{const R=P.lam/r.tot,worst=['slit','diff','pix','curve'].sort((a,b)=>r[b]-r[a])[0],nm={slit:'ความกว้างช่อง',diff:'จำนวนร่อง/รูรับแสง',pix:'พิกเซลกล้อง',curve:'ร่องโค้ง'};
+  $('stats').innerHTML=[['มุม β',(r.b/rad).toFixed(2)+'°'],['การกระจาย',(Math.abs(P.m)/(P.d*Math.cos(r.b))/rad*1).toFixed(3)+' °/nm'],['ร่องที่ใช้จริง N',Math.round(r.N).toLocaleString()],['R ขีดจำกัดเกรตติง mN',Math.round(Math.abs(P.m)*r.N).toLocaleString()],['Δλ รวม',r.tot.toFixed(2)+' nm'],['R ของเครื่อง',Math.round(R).toLocaleString()],['ตัวจำกัดหลัก',nm[worst]],['เส้นคู่ Na (0.59 nm)',r.tot<=.59?'แยกได้':'ยังแยกไม่ได้'],...(P.col?[]:[['โฟกัสแนวกระจาย',(P.f1*Math.cos(r.b)**2/Math.cos(P.a*rad)**2).toFixed(0)+' mm'],['โฟกัสแนวร่อง',P.f1+' mm']])].map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join('')}
+ drawRay();drawSpec();drawRes();drawMock()}
+function renderCtrl(){$('ctrl').innerHTML=C.map(([k,t,o,max,st])=>Array.isArray(o)?`<label>${t}<br><select data-k="${k}">${o.map(([v,n])=>`<option value="${v}" ${v==P[k]?'selected':''}>${n}</option>`).join('')}</select></label>`:`<label>${t}: <b id="v_${k}">${P[k]}</b><input type="range" data-k="${k}" min="${o}" max="${max}" step="${st}" value="${P[k]}"></label>`).join('');
+ $('ctrl').querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{const k=e.dataset.k;P[k]=k==='src'?e.value:+e.value;if($('v_'+k))$('v_'+k).textContent=P[k];update()})}
+const base={...P};
+const M=[['1. เส้นปรอทแรกของฉัน',{},'ดูเส้นปรอทบน DVD ระบุว่าตัวจำกัดหลักคืออะไร'],
+['2. CD vs DVD',{d:1600,a:30},'จดค่า Δλ แล้วเปลี่ยนเป็น DVD เพื่อเปรียบเทียบ'],
+['3. ช่องกว้างเกินไป',{w:.8,src:'hg'},'เส้นคู่เหลือง 577/579 รวมกัน ลด w จนแยกได้'],
+['4. ล่าเส้นคู่โซเดียม',{src:'na',lam:589,w:.3},'เปิดซูม แล้วปรับ w, Da, f₂ จน Δλ ≤ 0.59 nm'],
+['5. ปราบร่องโค้ง',{h:18,Da:18,r:24},'รูรับใหญ่ทำให้ร่องโค้งครอบงำ ลด h หรือเพิ่ม r'],
+['6. ปริศนา Blu-ray',{d:320,src:'white',a:40},'ทำไมสีแดงหาย? ปรับ α จนเห็นถึง 620 nm (BD อันดับ 1 ไปได้ไม่เกิน 640 nm)'],
+['7. อันดับสอง',{d:1600,m:2,a:40},'อันดับ 2 แยกได้ดีขึ้นกี่เท่า และเสียอะไร'],
+['8. ถอด collimator',{col:0,a:60},'เทียบระยะโฟกัสสองแนว มุมใดทำให้เท่ากัน']];
+$('missions').innerHTML=M.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');
+$('missions').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;Object.assign(P,base,M[i][1]);$('mtext').textContent=M[i][2];renderCtrl();update()};
+$('zoom').onchange=drawSpec;
+
+let mock=[];
+function sample(){mock=[.05,.1,.2,.3,.5,.7,.9].map(w=>({w,z:[0,0,0,0,0].map(()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()))}))}
+function mockVals(){return mock.map(o=>{const r=res(P.lam,{...P,w:o.w});if(!r)return null;const v=o.z.map(z=>r.tot*(1+.07*z)),mean=v.reduce((a,b)=>a+b)/5,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/4);return{w:o.w,v,mean,sd,th:r.tot}}).filter(Boolean)}
+function drawMock(){const c=$('cMock'),d=mockVals();if(!d.length){c.getContext('2d').clearRect(0,0,900,340);$('mockTab').innerHTML='';return}
+ const{g,X,Y}=axes(c,0,1,0,Math.max(...d.map(o=>o.mean+o.sd))*1.1,'ความกว้างช่อง w (mm)','Δλ (nm)');
+ line(g,[...Array(100)].map((_,i)=>{const w=.02+i*.0099;return[X(w),Y(res(P.lam,{...P,w}).tot)]}),'#8b85ff');
+ d.forEach(o=>{line(g,[[X(o.w),Y(o.mean-o.sd)],[X(o.w),Y(o.mean+o.sd)]],'#2dd4bf');g.fillStyle='#2dd4bf';g.beginPath();g.arc(X(o.w),Y(o.mean),5,0,7);g.fill()});
+ $('mockTab').innerHTML='<table><tr><th>w (mm)</th><th>เฉลี่ย 5 ค่า (nm)</th><th>SD</th><th>ทฤษฎี</th></tr>'+d.map(o=>`<tr><td>${o.w}</td><td>${o.mean.toFixed(3)}</td><td>${o.sd.toFixed(3)}</td><td>${o.th.toFixed(3)}</td></tr>`).join('')+'</table>'}
+async function give(filename,data){const dl=window.claude?.use?await window.claude.use('downloads'):null;
+ if(dl){try{await dl.save({filename,data})}catch(e){}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}
+const save=(name,text)=>give(name,new Blob(['\ufeff'+text],{type:'text/csv'}));
+const png=id=>$(id).toBlob(b=>give(id+'.png',b));
+$('resample').onclick=()=>{sample();drawMock()};
+$('mockCsv').onclick=()=>save('MOCK_data.csv','# MOCK DATA - not experimental\nw_mm,r1,r2,r3,r4,r5,theory\n'+mockVals().map(o=>[o.w,...o.v.map(x=>x.toFixed(4)),o.th.toFixed(4)].join()).join('\n'));
+
+/* ---------- ประกอบ ---------- */
+$('bom').innerHTML='<tr><th>ของ</th><th>ประหยัด</th><th>แข่งขัน</th></tr>'+[['เกรตติง','DVD-R ตัดเป็นชิ้น','DVD-R ขอบนอก ติดบนแผ่นเรียบ'],['ช่อง','ใบมีด 2 ใบ','ช่องปรับได้พร้อมสเกล'],['Collimator','เลนส์นูน f≈100 mm','เลนส์ achromat'],['กล้อง','มือถือ โหมด Pro','กล้อง/เว็บแคมถอดเปลี่ยนเลนส์ได้'],['โครง','กล่องกระดาษทาดำ','ฐาน 3D print / ไม้ มีแกนหมุนวัดมุม']].map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('');
+$('steps').innerHTML=['ตัด DVD-R จากขอบนอก แยกชั้นตามความเหมาะสม (ทดลองทั้งมีและไม่มีชั้นเคลือบ)','ติดชิ้นแผ่นบนฐานเรียบ ให้ร่องตั้งขนานกับช่อง (รัศมีของแผ่นอยู่ในแนวนอน)','ทำช่องกว้างราว 0.1 mm วัดความกว้างจริงด้วยเลเซอร์หรือฟิลเลอร์เกจ','วางเลนส์ให้ช่องอยู่ที่ระยะโฟกัส (แสงออกเป็นลำขนาน)','ตั้งแผ่นที่ α = 45° และกล้องที่มุม β ตามแล็บจำลอง','ปิดกล่อง ทาดำด้านใน เหลือแสงเข้าทางช่องเท่านั้น','ล็อกโฟกัส exposure และ ISO ของกล้อง','ถ่ายเส้นสอบเทียบ แล้วจึงถ่ายตัวอย่าง'].map((s,i)=>{const on=store.get('step',[]).includes(i);return`<label><input type="checkbox" data-s="${i}" ${on?'checked':''}> ${i+1}. ${s}</label>`}).join('');
+$('steps').onchange=()=>store.set('step',[...$('steps').querySelectorAll('input:checked')].map(e=>+e.dataset.s));
+$('plans').innerHTML='<tr><th>ทดลอง</th><th>เปลี่ยน</th><th>วัด</th><th>คุมคงที่</th></tr>'+[['A ความกว้างช่อง','w 5 ค่า','FWHM, ความสว่าง','α, กล้อง'],['B ชนิดแผ่น','CD/DVD/BD','Δλ, ช่วง λ','w, f₁'],['C มุมตกกระทบ','α 30–60°','Δλ, เส้นโค้ง','w, แผ่น'],['D ตำแหน่งรัศมี','r 25–55 mm','ความเอียง/โค้งของเส้น','ความสูงรับแสง'],['E Collimator','มี/ไม่มี','รูปร่างยอด, โฟกัส','w'],['F ความสูงรับแสง','หน้ากาก h','FWHM ก่อน/หลังรวมแถวภาพ','r']].map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('');
+
+/* ---------- รูปถ่าย ---------- */
+let img=null,off=null,row=0,prof=null;
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;off=document.createElement('canvas');off.width=i.width;off.height=i.height;off.getContext('2d').drawImage(i,0,0);const c=$('cImg');c.height=Math.round(900*i.height/i.width);row=i.height/2|0;readRow();URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
+function readRow(){const w=off.width,y=Math.max(0,row-5),h=Math.min(11,off.height-y),d=off.getContext('2d').getImageData(0,y,w,h).data;
+ prof=[...Array(w)].map((_,x)=>{let s=0;for(let j=0;j<h;j++){const k=(j*w+x)*4;s+=d[k]+d[k+1]+d[k+2]}return s/(3*h)});
+ const c=$('cImg'),g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);g.strokeStyle='#fff';g.strokeRect(0,y/off.height*c.height,c.width,Math.max(2,h/off.height*c.height));drawProf(0,0)}
+function drawProf(pk,half){const{g,X,Y}=axes($('cProf'),0,prof.length,0,260,'พิกเซล (ของรูปต้นฉบับ)','ความสว่าง');line(g,prof.map((v,x)=>[X(x),Y(v)]),'#2dd4bf');if(half)line(g,[[X(half[0]),Y(half[2])],[X(half[1]),Y(half[2])]],'#f472b6');$('peak').textContent=pk?pk:'แตะใกล้ยอดในกราฟ เพื่อหาตำแหน่งยอดและ FWHM'}
+$('cImg').onclick=e=>{if(!img)return;const b=e.target.getBoundingClientRect();row=(e.clientY-b.top)/b.height*off.height|0;readRow()};
+$('cProf').onclick=e=>{if(!prof)return;const b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*900,n=prof.length,at=Math.round((x-84)/788*n),s=Math.max(3,n/80|0);
+ let p=Math.max(0,Math.min(n-1,at));for(let i=Math.max(0,at-s);i<Math.min(n,at+s);i++)if(prof[i]>prof[p])p=i;
+ const bg=Math.min(...prof.slice(Math.max(0,p-6*s),p+6*s)),hm=(prof[p]+bg)/2;let l=p,r=p;while(l>0&&prof[l]>hm)l--;while(r<n-1&&prof[r]>hm)r++;
+ const xl=l+(hm-prof[l])/(prof[l+1]-prof[l]||1),xr=r-(hm-prof[r])/(prof[r-1]-prof[r]||1);
+ let t=`ยอดที่พิกเซล ${((xl+xr)/2).toFixed(1)} · FWHM ${(xr-xl).toFixed(1)} พิกเซล`;const F=fit();
+ if(F){const c=(xl+xr)/2;t+=` · λ ≈ ${F(c).toFixed(2)} nm · Δλ ≈ ${Math.abs(F(xr)-F(xl)).toFixed(2)} nm (ตามตารางสอบเทียบด้านล่าง)`}
+ if(prof[p]>=252)t+=' · ⚠ ภาพอิ่มตัว ลด exposure แล้วถ่ายใหม่';drawProf(t,[xl,xr,hm])};
+
+/* ---------- สอบเทียบ (least squares) ---------- */
+function pairs(){return $('cal').value.split('\n').map(s=>s.split(/[,\s]+/).filter(Boolean).map(Number)).filter(a=>a.length===2&&a.every(isFinite))}
+function fit(){const d=pairs(),deg=+$('deg').value,n=deg+1;if(new Set(d.map(a=>a[0])).size<n)return null;
+ const x0=d.reduce((s,a)=>s+a[0],0)/d.length,sc=1000,A=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>d.reduce((s,[x])=>s+((x-x0)/sc)**(i+j),0)).concat(d.reduce((s,[x,y])=>s+y*((x-x0)/sc)**i,0)));
+ for(let i=0;i<n;i++){for(let k=i+1;k<n;k++){const f=A[k][i]/A[i][i];for(let j=i;j<=n;j++)A[k][j]-=f*A[i][j]}}
+ const c=Array(n);for(let i=n-1;i>=0;i--){let s=A[i][n];for(let j=i+1;j<n;j++)s-=A[i][j]*c[j];c[i]=s/A[i][i]}
+ return x=>c.reduce((s,k,i)=>s+k*((x-x0)/sc)**i,0)}
+function calib(){const F=fit();if(!F){$('calOut').innerHTML='<p class="warn">ใส่จุดที่พิกเซลต่างกันให้พอสำหรับแบบฟิต</p>';return}const d=pairs(),rms=Math.sqrt(d.reduce((s,[x,y])=>s+(F(x)-y)**2,0)/d.length);
+ $('calOut').innerHTML=`<p>ผล: พิกเซล ${$('px').value} → <b>${F(+$('px').value).toFixed(2)} nm</b> · RMS residual ${rms.toFixed(2)} nm${d.length<=+$('deg').value+1?' (จุดพอดีกับจำนวนพารามิเตอร์ residual จึงไม่บอกความแม่นยำ)':''}</p><table><tr><th>พิกเซล</th><th>λ จริง</th><th>λ ฟิต</th><th>ผลต่าง</th></tr>${d.map(([x,y])=>`<tr><td>${x}</td><td>${y}</td><td>${F(x).toFixed(2)}</td><td>${(F(x)-y).toFixed(2)}</td></tr>`).join('')}</table>`}
+['cal','deg','px'].forEach(i=>$(i).oninput=calib);calib();
+
+let nb=store.get('nb',[]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nbDraw(){$('nbTab').innerHTML='<table><tr><th>λ</th><th>Δλ วัด</th><th>R วัด</th><th>Δλ ทฤษฎี</th><th>หมายเหตุ</th></tr>'+nb.map(o=>`<tr><td>${o.l}</td><td>${o.f}</td><td>${Math.round(o.l/o.f)}</td><td>${o.th}</td><td>${esc(o.n)}</td></tr>`).join('')+'</table>'}
+$('nbAdd').onclick=()=>{const l=+$('nb_l').value,f=+$('nb_f').value;if(!(l>0&&f>0))return;const r=res(l);nb.push({l,f,th:r?r.tot.toFixed(2):'-',n:$('nb_n').value});store.set('nb',nb);nbDraw()};
+$('nbCsv').onclick=()=>save('notebook.csv','lambda_nm,fwhm_nm,R,theory_nm,note\n'+nb.map(o=>[o.l,o.f,(o.l/o.f).toFixed(0),o.th,'"'+o.n.replace(/"/g,'""')+'"'].join()).join('\n'));
+let clr=0;$('nbClr').onclick=()=>{if(!clr){clr=1;$('nbClr').textContent='กดอีกครั้งเพื่อล้าง';return}clr=0;$('nbClr').textContent='ล้าง';nb=[];store.set('nb',nb);nbDraw()};nbDraw();
+
+/* ---------- สไลด์ ---------- */
+const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const todo=t=>`<p class="warn">ใส่ผลจริงของทีม: ${t}</p>`;
+const S=[
+['Disc Spectrometer','<p>IYPT 2027 ข้อ 2</p><div class="rainbow"></div><p>ทีม ________ · ผู้นำเสนอ ________</p>','สวัสดีครับ/ค่ะ ทีมของเราจะนำเสนอโจทย์ข้อ 2 สเปกโทรมิเตอร์จากแผ่นดิสก์',20],
+['โจทย์และเป้าหมาย',ul(['สร้างสเปกโทรมิเตอร์จากแผ่นดิสก์','เพิ่ม resolving power','ลดความคลาดทางแสง']),'เรากำหนดตัวชี้วัดคือ Δλ จาก FWHM และ R เท่ากับ λ ส่วน Δλ',40],
+['หลักการ',eq('d (sin α + sin β) = mλ')+ul(['ร่องข้อมูลเป็นเกรตติงแบบสะท้อน','CD 1.6 µm · DVD 0.74 µm · BD 0.32 µm']),'ร่องที่เรียงห่างเท่ากันทำให้แต่ละความยาวคลื่นเสริมกันที่มุมต่างกัน',60],
+['อะไรจำกัดความละเอียด',eq('Δλ ≈ √(slit² + diff² + pixel² + curve²)'),'เราแยกงบความคลาดเป็นสี่ส่วน แล้วแก้ส่วนที่ใหญ่ที่สุดก่อน',60],
+['การเลือกแผ่น',ul(['CD: กระจายน้อย อันดับซ้อน','DVD: ครอบคลุมช่วงตาเห็น','BD: กระจายมาก ช่วงแดงถูกจำกัด']),'เราเลือกแผ่นจากทั้งการกระจายและช่วงคลื่นที่ครอบคลุม ต้องยืนยันด้วยการวัดของเรา',50],
+['อุปกรณ์และการจัดวาง',ul(['slit → collimator → disc → camera','กล่องดำกันแสงรบกวน'])+todo('รูปถ่ายเครื่องและมิติจริง'),'อธิบายเส้นทางแสงตามลำดับ และชี้ส่วนที่ปรับได้',50],
+['การสอบเทียบ',ul(['เส้นปรอท 404.66 · 435.83 · 546.07 · 576.96 nm','ฟิตกำลังสอง และตรวจด้วยเส้นที่ไม่ได้ใช้ฟิต'])+todo('กราฟสอบเทียบและ residual'),'บอกค่า residual และเส้นตรวจสอบ',50],
+['ผล 1: ความกว้างช่อง',todo('กราฟ Δλ กับ w เทียบทฤษฎี พร้อม error bar'),'เมื่อช่องแคบลง Δλ ลดจนถึงพื้นที่ถูกตัวอื่นจำกัด (ยืนยันจากกราฟจริงของทีม)',70],
+['ผล 2: ชนิดแผ่นและมุม',todo('ตารางเปรียบเทียบ Δλ'),'เปรียบเทียบภายใต้เงื่อนไขเดียวกัน',60],
+['ความคลาด: ร่องโค้ง',eq('Δλ<sub>curve</sub> ≈ λh² / (8r²)')+todo('รูปเส้นสเปกตรัมก่อน/หลังปรับ h และ r'),'ร่องของแผ่นเป็นวงกลม ไม่ใช่เส้นตรง จึงต้องจำกัดความสูงและใช้รัศมีใหญ่',60],
+['ความคลาด: แสงไม่ขนาน',eq('r′<sub>t</sub> = D cos²β / cos²α')+todo('เปรียบเทียบมี/ไม่มี collimator'),'แสงบานออกทำให้โฟกัสสองแนวไม่ตรงกัน',50],
+['แบบที่ปรับแล้ว',todo('ก่อนปรับ R = ___ → หลังปรับ R = ___'),'สรุปว่าปรับอะไร และได้ดีขึ้นเท่าใดจากการวัด',50],
+['ข้อจำกัด',ul(['ความไม่แน่นอนของ d และมุม','แผ่นบิด พลาสติกเคลือบ แสงรบกวน','แบบจำลองรวมผลเป็นค่าประมาณ']),'พูดข้อจำกัดเองก่อนฝ่ายค้านถาม',40],
+['สรุป',ul(['ดิสก์ใช้เป็นเกรตติงสะท้อนได้','ตัวจำกัดหลักของเรา: ____','ค่า R ที่ดีที่สุด: ____'])+'<p>ขอบคุณครับ/ค่ะ</p>','สรุปคำตอบต่อโจทย์ในสามประโยค',40]];
+let si=0;function slide(){const s=S[si];$('slide').innerHTML=`<h2>${s[0]}</h2>${s[1]}`;$('script').textContent=`(${s[3]} วินาที) ${s[2]}`;$('sn').textContent=`${si+1}/14`}
+const go=d=>{si=Math.max(0,Math.min(13,si+d));slide()};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);slide();
+addEventListener('keydown',e=>{if($('talk').classList.contains('on')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
+$('full').onclick=()=>$('slideBox').requestFullscreen?.();
+$('printDeck').innerHTML=S.map(s=>`<div class="card"><h2>${s[0]}</h2>${s[1]}</div>`).join('');
+$('print').onclick=()=>{document.body.classList.add('pd');print()};addEventListener('afterprint',()=>document.body.classList.remove('pd'));
+let tm=null;$('timer').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('timer').textContent='⏱ เริ่ม 12:00';return}const end=Date.now()+72e4;tm=setInterval(()=>{const t=Math.max(0,Math.round((end-Date.now())/1000));$('timer').textContent=`⏱ ${t/60|0}:${String(t%60).padStart(2,'0')}`},250)};
+
+const QA=[['ทำไมค่า R ที่ได้ต่ำกว่า mN มาก?','mN คือขีดจำกัดอุดมคติ เครื่องจริงถูกจำกัดด้วยช่อง พิกเซล และความคลาด แสดงตารางงบความคลาด'],['รู้ได้อย่างไรว่า d ถูกต้อง?','วัดด้วยเลเซอร์ที่รู้ λ หลายมุม แล้วรายงานความไม่แน่นอน'],['ความกว้างที่วัดมาจากเครื่องหรือจากแหล่งแสง?','ใช้เส้นจากหลอดความดันต่ำซึ่งแคบกว่าความละเอียดเครื่องมาก'],['ทำช่องแคบลงเรื่อย ๆ ดีไหม?','ไม่ ความสว่างลด สัญญาณรบกวนเพิ่ม และ Δλ ชนพื้นจากตัวอื่น'],['ร่องโค้งมีผลจริงหรือ?','แสดง λh²/8r² และภาพเปรียบเทียบที่ h, r ต่างกัน'],['ทำไมไม่ใช้ Blu-ray เพราะกระจายมากที่สุด?','อันดับ 1 ถึง λ สูงสุด d(1+sin α) จึงเสียช่วงแดง และต้องใช้มุมสูง'],['กล้องประมวลผลภาพจนค่าเพี้ยนหรือไม่?','ล็อกค่ากล้อง ใช้ RAW ถ้าได้ ตรวจว่าไม่อิ่มตัว และระบุว่า JPEG ไม่เชิงเส้น'],['สอบเทียบแล้ววัดความแม่นอย่างไร?','ใช้เส้นที่ไม่ได้ใช้ฟิตเป็นเส้นตรวจสอบ'],['ความละเอียดกับความถูกต้องต่างกันอย่างไร?','ความละเอียดคือแยกสองเส้นได้ ความถูกต้องคือบอก λ ตรงกับค่าจริง'],['เกณฑ์ “แยกได้” คืออะไร?','ระบุเกณฑ์ให้ชัด เช่น มีร่องระหว่างยอดต่ำกว่ายอดอย่างมีนัยสำคัญ หรือระยะห่าง ≥ FWHM'],['แผ่นเคลือบพลาสติกมีผลอย่างไร?','แสงหักเหเข้าออก และอาจเกิดแสงสะท้อนหรือโฟกัสเพี้ยน ควรเปรียบเทียบทั้งสองแบบ'],['สิ่งใหม่ของทีมคืออะไร?','การแยกงบความคลาดและพิสูจน์การปรับแต่ละข้อด้วยการวัดก่อน/หลัง']];
+$('qa').innerHTML=QA.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+/* ตัวเลือกแรกคือคำตอบถูก แล้วสลับลำดับตอนแสดง */
+const Z=[['สมการเกรตติงแบบสะท้อนในหน้านี้คือ','d(sin α + sin β) = mλ','d sin α sin β = mλ','d(cos α − cos β) = λ/m'],['ระยะร่อง DVD ประมาณ','0.74 µm','1.6 µm','0.32 µm'],['อันดับ m = 0 คือ','การสะท้อนแบบกระจกเงา','สเปกตรัมกว้างที่สุด','แสงสีแดงล้วน'],['R นิยามว่า','λ/Δλ','Δλ/λ','d/λ'],['ขีดจำกัดของเกรตติง','R = mN','R = m/N','R = d/m'],['ช่องกว้างขึ้นทำให้','Δλ มากขึ้นและสว่างขึ้น','Δλ น้อยลงและมืดลง','d เปลี่ยน'],['Collimator ทำหน้าที่','ทำแสงจากช่องให้ขนาน','เพิ่มจำนวนร่อง','เปลี่ยน λ'],['ลดผลร่องโค้งได้โดย','ลด h และเพิ่ม r','เพิ่ม h และลด r','เพิ่มช่องให้กว้าง'],['การกระจายเชิงมุมคือ','m/(d cos β)','d/(m cos β)','mN'],['700 nm อันดับ 1 ทับกับ','350 nm อันดับ 2','1400 nm อันดับ 2','525 nm อันดับ 3'],['เส้นคู่โซเดียมต้องการ R ราว','1000','50','100000'],['ยอดในภาพแบนเพราะ','ภาพอิ่มตัว','ความละเอียดดีมาก','ร่องถี่ขึ้น'],['ตรวจความถูกต้องของการสอบเทียบด้วย','เส้นที่ไม่ได้ใช้ฟิต','เส้นเดียวกับที่ฟิต','สีที่ตาเห็น'],['สัญลักษณ์ FWHM หมายถึง','ความกว้างที่ครึ่งความสูงยอด','ความกว้างที่ฐาน','ความสูงของยอด'],['Blu-ray อันดับ 1 เห็นแสงแดงยากเพราะ','|sin β| เกิน 1 ถ้า α ไม่สูง','แผ่นดูดแสงแดงหมด','ร่องห่างเกินไป']];
+let right=0,ans=0;
+Z.forEach((q,i)=>{const d=document.createElement('div');d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p>`;const row=document.createElement('div');row.className='row';q.slice(1).map((t,k)=>({t,k,s:Math.random()})).sort((a,b)=>a.s-b.s).forEach(o=>{const b=document.createElement('button');b.textContent=o.t;b.style.whiteSpace='normal';b.onclick=()=>{if(d.done)return;d.done=1;ans++;if(!o.k)right++;b.textContent=(o.k?'✗ ':'✓ ')+o.t;b.className='on';const p=document.createElement('p');p.className='mu';p.textContent=o.k?'คำตอบที่ถูก: '+q[1]:'ถูกต้อง';d.append(p);$('score').textContent=`คะแนน ${right}/${ans} (ทั้งหมด 15 ข้อ)`};row.append(b)});d.append(row);$('quiz').append(d)});
+
+/* ---------- ศัพท์ ---------- */
+const D=[['α','alpha','แอลฟา: มุมตกกระทบ'],['β','beta','บีตา: มุมเลี้ยวเบน'],['λ','lambda','แลมบ์ดา: ความยาวคลื่น'],['Δλ','delta lambda','ช่วงคลื่นเล็กที่สุดที่แยกได้'],['d','grating spacing','ระยะระหว่างร่อง'],['m','diffraction order','อันดับการเลี้ยวเบน'],['N','number of grooves','จำนวนร่องที่ใช้'],['R','resolving power','กำลังแยก'],['FWHM','full width at half maximum','ความกว้างที่ครึ่งความสูง'],['slit','entrance slit','ช่องรับแสง'],['collimator','collimator','ตัวทำแสงขนาน'],['dispersion','angular dispersion','การกระจายเชิงมุม'],['aberration','optical aberration','ความคลาดทางแสง'],['astigmatism','astigmatism','โฟกัสสองแนวไม่ตรงกัน'],['coma','coma','ภาพจุดยืดเป็นหาง'],['calibration','calibration','การสอบเทียบ'],['reflection grating','reflection grating','เกรตติงแบบสะท้อน'],['stray light','stray light','แสงรบกวน']];
+function dict(){const q=$('dq').value.toLowerCase();$('dl').innerHTML=D.map((x,i)=>x.join(' ').toLowerCase().includes(q)?`<p><button onclick="say(${i})">🔊</button> <b>${x[0]}</b> (${x[1]}) — ${x[2]}</p>`:'').join('')}
+function say(i){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(D[i][1]);u.lang='en-US';speechSynthesis.speak(u)}
+$('dq').oninput=dict;dict();$('dictBtn').onclick=()=>$('dict').style.display='block';$('dictX').onclick=()=>$('dict').style.display='none';
+
+document.querySelectorAll('header [data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('header [data-p]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id===b.dataset.p));scrollTo(0,0)});
+$('dark').onclick=()=>{store.set('dark',document.body.classList.toggle('dark'))};if(store.get('dark',false))document.body.classList.add('dark');
+sample();renderCtrl();update();
+
+</script>
+</body></html>
